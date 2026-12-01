@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    container_name: web-monitor
+    ports:
+     - "9009:9009"
+    environment:
+      REDIS_URL: redis://redis:6379/0 # docker compose uses service name as hostname, so we can use redis as hostname to connect to redis service
+    volumes:
+     - /var/run/docker.sock:/var/run/docker.sock  # Mount Docker socket to access Docker API which allows flask to monitor containers
+    depends_on: 
+      redis:
+        condition: service_healthy  # Wait for redis service to be healthy before starting web service
+    restart: unless-stopped
+        
+  redis:
+    image: redis:alpine
+    container_name: redis-monitor
+    volumes:
+      - redis_data:/data
+    commaand: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  redis_data:
+

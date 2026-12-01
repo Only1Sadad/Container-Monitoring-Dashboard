@@ -1,0 +1,3 @@
+Flask==3.1.2    # creates our web application api
+redis==6.4.0    # creates a connection to our redis database
+docker==7.1.0   # creates a connection to our docker engine
