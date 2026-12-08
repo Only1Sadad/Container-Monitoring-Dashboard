@@ -1,1 +1,67 @@
 <!-- dashboard layout -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>Docker Container Monitoring</h1>
+        <p>Monitor your Docker containers and resource usage.</p>
+    </header>
+    
+    <main class="dashboard-container">
+    
+        <!-- Summary cards -->
+        <section class="summary-cards">
+    
+            <div class="card">
+                <h3>Total Containers</h3>
+                <p id="total-containers">0</p>
+            </div>
+    
+            <div class="card">
+                <h3>Running Containers</h3>
+                <p id="running-containers">0</p>
+            </div>
+    
+            <div class="card">
+                <h3>Stopped Containers</h3>
+                <p id="stopped-containers">0</p>
+            </div>
+    
+        </section>
+    
+        <!-- Container table -->
+        <section class="container-section">
+            <h2>Container Overview</h2>
+    
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Image</th>
+                        <th>Status</th>
+                        <th>CPU Usage</th>
+                        <th>Memory Usage</th>
+                    </tr>
+                </thead>
+    
+                <tbody id="container-table-body">
+                    <!-- JavaScript will insert container data here -->
+                </tbody>
+            </table>
+        </section>
+    
+    </main>
+    
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+
+</body>
+</html>

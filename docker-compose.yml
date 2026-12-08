@@ -3,7 +3,7 @@ services:
     build: .
     container_name: web-monitor
     ports:
-     - "9009:9009"
+      - "127.0.0.1:9009:9009"
     environment:
       REDIS_URL: redis://redis:6379/0 # docker compose uses service name as hostname, so we can use redis as hostname to connect to redis service
     volumes:
@@ -14,15 +14,15 @@ services:
     restart: unless-stopped
         
   redis:
-    image: redis:alpine
+    image: redis:7-alpine
     container_name: redis-monitor
     volumes:
       - redis_data:/data
-    commaand: redis-server --appendonly yes
+    command: redis-server --appendonly yes
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
+      interval: 5s
+      timeout: 3s
       retries: 5
     restart: unless-stopped
 volumes:
