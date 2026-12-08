@@ -3,6 +3,10 @@
 
 A web based Docker monitoring application built with Python, Flask, Redis, and Docker. The dashboard tracks running and stopped containers, monitors CPU and memory usage, and stores historical monitoring data using Redis.
 
+## Dashboard Preview
+
+![Docker Container Monitoring Dashboard](screenshots/dashboard.png)
+
 ## Overview
 
 The Docker Container Monitoring Dashboard provides a centralized interface for monitoring Docker containers and their resource utilization.
